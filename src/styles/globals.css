@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+
+/* ==========================================================================
+   QuadraFácil — Design Tokens
+   Produto: DataShield Serviços de TI
+   Paleta: azul-marinho (principal) + verde (destaque) sobre fundo claro.
+   ========================================================================== */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* Azul-marinho — cor principal */
+  --color-navy-50: #f2f5fb;
+  --color-navy-100: #e3e9f5;
+  --color-navy-200: #c7d3ea;
+  --color-navy-300: #9db1d8;
+  --color-navy-400: #6d8ac0;
+  --color-navy-500: #4a69a6;
+  --color-navy-600: #37518a;
+  --color-navy-700: #2b3f6e;
+  --color-navy-800: #1e2d51;
+  --color-navy-900: #14203d;
+  --color-navy-950: #0b1428;
+
+  /* Verde — cor de destaque */
+  --color-accent-50: #ecfdf3;
+  --color-accent-100: #d1fae1;
+  --color-accent-200: #a7f3c6;
+  --color-accent-300: #6ee7a8;
+  --color-accent-400: #34d383;
+  --color-accent-500: #12b76a;
+  --color-accent-600: #059455;
+  --color-accent-700: #047647;
+  --color-accent-800: #065f3b;
+  --color-accent-900: #064e33;
+
+  /* Superfícies */
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fafc;
+  --color-line: #e2e8f0;
+
+  /* Raio e sombras suaves */
+  --radius-card: 0.875rem;
+  --radius-control: 0.625rem;
+  --shadow-card: 0 1px 2px 0 rgb(15 23 42 / 0.04), 0 1px 3px 0 rgb(15 23 42 / 0.06);
+  --shadow-raised: 0 4px 16px -4px rgb(15 23 42 / 0.12), 0 2px 6px -2px rgb(15 23 42 / 0.08);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-line);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100svh;
+    background-color: var(--color-surface-muted);
+    color: var(--color-navy-900);
+    font-family: var(--font-sans);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent-500);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    color: var(--color-navy-900);
+  }
+}
+
+@layer utilities {
+  /* Respeita a área segura em dispositivos com notch (iOS) */
+  .pb-safe {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  .pt-safe {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+}
